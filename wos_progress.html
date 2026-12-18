@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="refresh" content="5">
+<title>WoS 批量下载进度</title>
+<style>
+  body { font-family: "Microsoft YaHei", sans-serif; background: #f5f7fa; color: #1f2937; margin: 0; padding: 24px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #6b7280; font-size: 13px; margin-bottom: 20px; }
+  .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+  .bar { height: 22px; background: #e5e7eb; border-radius: 11px; overflow: hidden; margin: 12px 0 8px; }
+  .fill { height: 100%; background: linear-gradient(90deg,#059669,#10b981); width: 0%; transition: width .4s; }
+  .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  .stat { background: #f9fafb; border-radius: 8px; padding: 12px; text-align: center; }
+  .stat b { display: block; font-size: 22px; color: #059669; }
+  .stat span { font-size: 12px; color: #6b7280; }
+  .tag { display:inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; background:#dbeafe; color:#1e40af; }
+  .tag.done { background:#dcfce7; color:#166534; }
+  .tag.failed { background:#fee2e2; color:#991b1b; }
+  pre { background:#f9fafb; border:1px solid #e5e7eb; border-radius:6px; padding:12px; font-size:12px; line-height:1.6; max-height:280px; overflow:auto; white-space:pre-wrap; word-break:break-all; }
+  .muted { color:#9ca3af; font-size:12px; }
+</style>
+<script src="wos_data/progress_data.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <h1>WoS 批量下载进度</h1>
+  <div class="sub">每 5 秒自动刷新 · 由 wos_download.py 写入 wos_data/progress_data.js</div>
+
+  <div class="card">
+    <div id="status" class="tag">等待运行</div>
+    <div class="bar"><div id="fill" class="fill"></div></div>
+    <div><b id="frac">0 / 0</b> 个批次完成 <span id="pct" class="muted"></span></div>
+    <div class="muted">当前任务：<span id="current">—</span> · 更新于 <span id="updated">—</span></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="tasks">0</b><span>检索分片数</span></div>
+    <div class="stat"><b id="failed">0</b><span>失败批次</span></div>
+    <div class="stat"><b id="elapsed">—</b><span>运行时间</span></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div style="font-weight:bold;margin-bottom:8px">最近日志</div>
+    <pre id="log">等待数据…</pre>
+  </div>
+</div>
+<script>
+(function () {
+  var p = window.PROGRESS || {};
+  var total = p.total_batches || 0;
+  var done = p.completed_batches || 0;
+  var pct = total ? (done / total * 100) : 0;
+  document.getElementById('fill').style.width = pct.toFixed(1) + '%';
+  document.getElementById('frac').textContent = done + ' / ' + total;
+  document.getElementById('pct').textContent = '(' + pct.toFixed(1) + '%)';
+  document.getElementById('current').textContent = p.current_task || '—';
+  document.getElementById('updated').textContent = p.updated_at || '—';
+  document.getElementById('tasks').textContent = p.total_tasks || 0;
+  document.getElementById('failed').textContent = (p.failed || []).length;
+  var st = document.getElementById('status');
+  var statusMap = {
+    running: '运行中',
+    completed: '已完成',
+    completed_with_failures: '完成（有失败）',
+    paused_quota: '配额暂停（等待配额窗口重置）',
+    paused_by_user: '已手动中断（可续采）',
+    failed: '失败'
+  };
+  st.textContent = statusMap[p.status] || '等待运行';
+  st.className = 'tag ' + (p.status === 'completed' ? 'done' : (p.status && (p.status.indexOf('failed') !== -1 || p.status.indexOf('paused') !== -1) ? 'failed' : ''));
+  if (p.started_at) {
+    var s = new Date(p.started_at.replace(/-/g,'/'));
+    var e = p.updated_at ? new Date(p.updated_at.replace(/-/g,'/')) : new Date();
+    document.getElementById('elapsed').textContent = Math.max(0, Math.round((e - s) / 60000)) + ' 分';
+  }
+  document.getElementById('log').textContent = (p.log_tail || []).length ? p.log_tail.join('\n') : '等待数据…';
+})();
+</script>
+</body>
+</html>

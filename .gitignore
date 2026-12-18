@@ -1,0 +1,18 @@
+# 数据与运行时产物（下载的 xls、合并的 csv、捕获的会话参数、进度文件）
+wos_data/
+
+# 个人配置（含账号/会话信息共用的 config.py）
+config.py
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# IDE / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,25 @@
+{
+  "_comment": "示例：wos_capture.py 生成、wos_download.py 读取的结构（所有值为占位符）",
+  "captured_at": "2026-11-25T20:30:25",
+  "base_query": "TS=(\"Large Language Model\" OR ...) AND WC=(\"Computer Science, Artificial Intelligence\" OR ...)",
+  "sessions": [
+    {
+      "label": "2018",
+      "parent_qid": "00000000-0000-0000-0000-000000000001-000000000000",
+      "sid": "USW2EC0XXXXXXXXXXXX",
+      "cookie": "dotmatics.elementalKey=...; sessionid=...; SID=...",
+      "total_records": 2568,
+      "query": "TS=(...) AND WC=(...) AND PY=2018",
+      "captured_at": "2026-11-25T20:30:25"
+    },
+    {
+      "label": "2019",
+      "parent_qid": "00000000-0000-0000-0000-000000000002-000000000000",
+      "sid": "USW2EC0XXXXXXXXXXXX",
+      "cookie": "dotmatics.elementalKey=...; sessionid=...; SID=...",
+      "total_records": 2905,
+      "query": "TS=(...) AND WC=(...) AND PY=2019",
+      "captured_at": "2026-11-25T20:30:40"
+    }
+  ]
+}

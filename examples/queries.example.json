@@ -1,0 +1,9 @@
+{
+  "_comment": "示例：直接按 parentQid 列表下载（batch_download_by_qid.py 用）。字段值请替换成真实值。",
+  "x_sid": "USW2EC0XXXXXXXXXXXX",
+  "cookie": "dotmatics.elementalKey=...; sessionid=...; SID=...",
+  "query_list": [
+    ["00000000-0000-0000-0000-000000000001-000000000000", 2568, "2018"],
+    ["00000000-0000-0000-0000-000000000002-000000000000", 2905, "2019"]
+  ]
+}
